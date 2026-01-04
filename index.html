@@ -1,0 +1,1969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lecture 1.8: Multidisciplinary Care Teams & Pathways</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary-blue: #154360;
+            --secondary-blue: #1B4F72;
+            --light-blue: #5DADE2;
+            --accent-gold: #F39C12;
+            --accent-red: #E74C3C;
+            --success-green: #27AE60;
+            --warning-red: #E74C3C;
+            --text-dark: #212529;
+            --text-light: #6C757D;
+            --bg-light: #F8F9FA;
+            --team-orange: #E67E22;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #E8F4F8 0%, #D6EAF8 100%);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+        
+        /* Top Navigation Bar */
+        .top-nav {
+            background: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 9999;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .nav-brand {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .nav-menu {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .nav-link {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 15px;
+            border-radius: 6px;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+        
+        .nav-link:hover {
+            background: var(--bg-light);
+            color: var(--primary-blue);
+        }
+        
+        .dropdown {
+            position: relative;
+        }
+        
+        .dropdown-btn {
+            background: var(--bg-light);
+            color: var(--text-dark);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .dropdown-btn:hover {
+            background: var(--primary-blue);
+            color: white;
+        }
+        
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background: white;
+            min-width: 280px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            border-radius: 8px;
+            padding: 10px 0;
+            top: 45px;
+            right: 0;
+            max-height: 70vh;
+            overflow-y: auto;
+            z-index: 10000;
+        }
+        
+        .dropdown:hover .dropdown-content,
+        .dropdown-content:hover {
+            display: block;
+        }
+        
+        .dropdown-item {
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: background 0.2s;
+            border-left: 3px solid transparent;
+        }
+        
+        .dropdown-item:hover {
+            background: var(--bg-light);
+            border-left-color: var(--light-blue);
+        }
+        
+        .dropdown-item-title {
+            font-weight: 600;
+            color: var(--primary-blue);
+            font-size: 0.9rem;
+            margin-bottom: 3px;
+        }
+        
+        .dropdown-item-subtitle {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+        
+        .section-badge {
+            display: inline-block;
+            background: var(--light-blue);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-left: 5px;
+        }
+        
+        .mobile-menu-toggle {
+            display: none;
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+        
+        /* Slide Container */
+        .slide-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Lecture Header */
+        .lecture-header {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        
+        .lecture-title {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .lecture-meta {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            align-items: center;
+            font-size: 1rem;
+            opacity: 0.95;
+        }
+        
+        /* Slide Content */
+        .slide {
+            display: none;
+            background: white;
+            border-radius: 15px;
+            padding: 50px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            flex-grow: 1;
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        .slide.active {
+            display: block;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .slide-number {
+            color: var(--light-blue);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .slide h2 {
+            color: var(--primary-blue);
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            font-weight: 700;
+            border-bottom: 4px solid var(--light-blue);
+            padding-bottom: 15px;
+        }
+        
+        .slide h3 {
+            color: var(--secondary-blue);
+            font-size: 1.6rem;
+            margin: 30px 0 20px;
+            font-weight: 600;
+        }
+        
+        .slide p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+        
+        .slide ul, .slide ol {
+            margin: 20px 0 20px 30px;
+            line-height: 1.8;
+        }
+        
+        .slide li {
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+        }
+        
+        /* Statistics Boxes */
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .stat-box {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--accent-gold);
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.95;
+        }
+        
+        /* Info Boxes */
+        .info-box {
+            background: linear-gradient(135deg, #FFF3E0, #FFE0B2);
+            border-left: 5px solid var(--accent-gold);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+        }
+        
+        .info-box.alert {
+            background: linear-gradient(135deg, #FFEBEE, #FFCDD2);
+            border-left-color: var(--warning-red);
+        }
+        
+        .info-box.success {
+            background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
+            border-left-color: var(--success-green);
+        }
+        
+        .info-box.team {
+            background: linear-gradient(135deg, #FFF3E0, #FFE0B2);
+            border-left-color: var(--team-orange);
+        }
+        
+        .info-box h4 {
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        /* Team Box */
+        .team-box {
+            background: linear-gradient(135deg, var(--team-orange), #D35400);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid var(--accent-gold);
+        }
+        
+        .team-box h4 {
+            color: white;
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+        
+        /* Data Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            font-size: 1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        table thead {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: white;
+        }
+        
+        table th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        table td {
+            padding: 15px;
+            border-bottom: 1px solid #E0E0E0;
+        }
+        
+        table tbody tr:hover {
+            background: var(--bg-light);
+        }
+        
+        /* Navigation */
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+            padding: 20px 0;
+        }
+        
+        .nav-btn {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .nav-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+        
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        /* Progress Bar */
+        .progress-container {
+            background: #E0E0E0;
+            height: 8px;
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, var(--light-blue), var(--primary-blue));
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+        
+        .slide-counter {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-top: 10px;
+        }
+        
+        /* Key Takeaway Box */
+        .takeaway {
+            background: linear-gradient(135deg, var(--light-blue), var(--primary-blue));
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin: 30px 0;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        .takeaway strong {
+            color: var(--accent-gold);
+            font-size: 1.2rem;
+        }
+        
+        /* Quote Box */
+        .quote-box {
+            background: var(--bg-light);
+            border-left: 5px solid var(--light-blue);
+            padding: 25px;
+            margin: 25px 0;
+            font-style: italic;
+            font-size: 1.1rem;
+            color: var(--text-dark);
+        }
+        
+        .quote-author {
+            margin-top: 15px;
+            font-style: normal;
+            font-weight: 600;
+            color: var(--primary-blue);
+        }
+        
+        /* Resources Section */
+        .resources {
+            background: var(--bg-light);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+        }
+        
+        .resources h4 {
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+        }
+        
+        .resource-link {
+            display: inline-block;
+            background: var(--primary-blue);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin: 5px 10px 5px 0;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .resource-link:hover {
+            background: var(--secondary-blue);
+            transform: translateY(-2px);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .lecture-title {
+                font-size: 1.8rem;
+            }
+            
+            .slide {
+                padding: 30px 20px;
+            }
+            
+            .slide h2 {
+                font-size: 1.6rem;
+            }
+            
+            .stat-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .navigation {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-btn {
+                width: 100%;
+            }
+            
+            .top-nav {
+                padding: 10px 15px;
+            }
+            
+            .nav-menu {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .nav-menu.active {
+                display: flex;
+            }
+            
+            .mobile-menu-toggle {
+                display: block;
+            }
+            
+            .dropdown-content {
+                position: static;
+                box-shadow: none;
+                border: 1px solid #E0E0E0;
+                margin-top: 10px;
+            }
+            
+            .nav-link, .dropdown-btn {
+                width: 100%;
+                text-align: center;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <nav class="top-nav">
+        <a href="https://lectures-module1.vercel.app/" class="nav-brand">
+            📚 Module 1 Lectures
+        </a>
+        
+        <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">☰</button>
+        
+        <div class="nav-menu" id="navMenu">
+            <!-- Lecture Navigation Dropdown -->
+            <div class="dropdown">
+                <button class="dropdown-btn">
+                    📖 Lectures ▼
+                </button>
+                <div class="dropdown-content">
+                    <div class="dropdown-item">
+                        <a href="https://lecture-1-m1.vercel.app/" style="text-decoration: none; color: inherit;">
+                            <div class="dropdown-item-title">Lecture 1.1</div>
+                            <div class="dropdown-item-subtitle">Global Burden of CVD</div>
+                        </a>
+                    </div>
+                    <div class="dropdown-item">
+                        <a href="lecture_1.2_healthcare_disparities.html" style="text-decoration: none; color: inherit;">
+                            <div class="dropdown-item-title">Lecture 1.2</div>
+                            <div class="dropdown-item-subtitle">Healthcare Disparities</div>
+                        </a>
+                    </div>
+                    <div class="dropdown-item">
+                        <a href="lecture_1.3_economic_precision.html" style="text-decoration: none; color: inherit;">
+                            <div class="dropdown-item-title">Lecture 1.3</div>
+                            <div class="dropdown-item-subtitle">Economic Impact & Precision Cardiology</div>
+                        </a>
+                    </div>
+                    <div class="dropdown-item">
+                        <a href="lecture_1.4_ml_neural_networks.html" style="text-decoration: none; color: inherit;">
+                            <div class="dropdown-item-title">Lecture 1.4 (FEATURED)</div>
+                            <div class="dropdown-item-subtitle">Machine Learning & Neural Networks</div>
+                        </a>
+                    </div>
+                    <div class="dropdown-item">
+                        <a href="lecture_1.5_computer_vision.html" style="text-decoration: none; color: inherit;">
+                            <div class="dropdown-item-title">Lecture 1.5</div>
+                            <div class="dropdown-item-subtitle">Computer Vision for Medical Imaging</div>
+                        </a>
+                    </div>
+                    <div class="dropdown-item">
+                        <a href="lecture_1.6_nlp_predictive_ethics.html" style="text-decoration: none; color: inherit;">
+                            <div class="dropdown-item-title">Lecture 1.6</div>
+                            <div class="dropdown-item-subtitle">NLP, Predictive Analytics & AI Ethics</div>
+                        </a>
+                    </div>
+                    <div class="dropdown-item">
+                        <a href="lecture_1.7_patient_journey.html" style="text-decoration: none; color: inherit;">
+                            <div class="dropdown-item-title">Lecture 1.7</div>
+                            <div class="dropdown-item-subtitle">Patient Journey Mapping</div>
+                        </a>
+                    </div>
+                    <div class="dropdown-item" style="background: var(--team-orange); color: white; cursor: default;">
+                        <div class="dropdown-item-title">👥 Lecture 1.8 (Current)</div>
+                        <div class="dropdown-item-subtitle">Multidisciplinary Care Teams & Pathways</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Jump to Section Dropdown -->
+            <div class="dropdown">
+                <button class="dropdown-btn">
+                    📍 Jump to Section ▼
+                </button>
+                <div class="dropdown-content">
+                    <div class="dropdown-item" onclick="jumpToSlide(1)">
+                        <div class="dropdown-item-title">Introduction <span class="section-badge">Slide 1</span></div>
+                        <div class="dropdown-item-subtitle">Team care overview</div>
+                    </div>
+                    <div class="dropdown-item" onclick="jumpToSlide(2)">
+                        <div class="dropdown-item-title">Heart Team Model <span class="section-badge">Slides 2-5</span></div>
+                        <div class="dropdown-item-subtitle">Structure, decision-making, evidence</div>
+                    </div>
+                    <div class="dropdown-item" onclick="jumpToSlide(6)">
+                        <div class="dropdown-item-title">Care Pathways <span class="section-badge">Slides 6-9</span></div>
+                        <div class="dropdown-item-subtitle">Diagnostic, therapeutic, standardization</div>
+                    </div>
+                    <div class="dropdown-item" onclick="jumpToSlide(10)">
+                        <div class="dropdown-item-title">Care Coordination <span class="section-badge">Slides 10-12</span></div>
+                        <div class="dropdown-item-subtitle">Communication, handoffs, transitions</div>
+                    </div>
+                    <div class="dropdown-item" onclick="jumpToSlide(13)">
+                        <div class="dropdown-item-title">AI Collaboration <span class="section-badge">Slides 13-16</span></div>
+                        <div class="dropdown-item-subtitle">Platforms, decision support, workflows</div>
+                    </div>
+                    <div class="dropdown-item" onclick="jumpToSlide(17)">
+                        <div class="dropdown-item-title">Implementation <span class="section-badge">Slide 17</span></div>
+                        <div class="dropdown-item-subtitle">Challenges & solutions</div>
+                    </div>
+                    <div class="dropdown-item" onclick="jumpToSlide(18)">
+                        <div class="dropdown-item-title">Summary <span class="section-badge">Slide 18</span></div>
+                        <div class="dropdown-item-subtitle">Key takeaways & resources</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Resources Dropdown -->
+            <div class="dropdown">
+                <button class="dropdown-btn">
+                    📥 Resources ▼
+                </button>
+                <div class="dropdown-content">
+                    <div class="dropdown-item">
+                        <a href="https://www.jacc.org/doi/10.1016/j.jacc.2020.09.002" target="_blank" style="text-decoration: none; color: inherit;">
+                            <div class="dropdown-item-title">📄 JACC Heart Team Guidelines</div>
+                            <div class="dropdown-item-subtitle">2020 Consensus statement</div>
+                        </a>
+                    </div>
+                    <div class="dropdown-item">
+                        <a href="https://www.ahajournals.org/doi/10.1161/CIR.0000000000000918" target="_blank" style="text-decoration: none; color: inherit;">
+                            <div class="dropdown-item-title">🎥 AHA Care Coordination</div>
+                            <div class="dropdown-item-subtitle">Scientific statement 2020</div>
+                        </a>
+                    </div>
+                    <div class="dropdown-item">
+                        <a href="https://www.nejm.org/doi/full/10.1056/NEJMp2033787" target="_blank" style="text-decoration: none; color: inherit;">
+                            <div class="dropdown-item-title">📊 NEJM Team-Based Care</div>
+                            <div class="dropdown-item-subtitle">Evidence review 2021</div>
+                        </a>
+                    </div>
+                    <div class="dropdown-item">
+                        <a href="https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(21)00868-6/fulltext" target="_blank" style="text-decoration: none; color: inherit;">
+                            <div class="dropdown-item-title">📖 Lancet Clinical Pathways</div>
+                            <div class="dropdown-item-subtitle">Implementation strategies</div>
+                        </a>
+                    </div>
+                    <div class="dropdown-item">
+                        <a href="https://academic.oup.com/eurheartj/article/43/39/3997/6673633" target="_blank" style="text-decoration: none; color: inherit;">
+                            <div class="dropdown-item-title">📝 EHJ Multidisciplinary Teams</div>
+                            <div class="dropdown-item-subtitle">European perspective 2022</div>
+                        </a>
+                    </div>
+                    <div class="dropdown-item">
+                        <a href="https://www.acc.org/latest-in-cardiology/articles/2021/11/15/15/30/quality-metrics-multidisciplinary-teams" target="_blank" style="text-decoration: none; color: inherit;">
+                            <div class="dropdown-item-title">💬 ACC Quality Metrics</div>
+                            <div class="dropdown-item-subtitle">Team performance measures</div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <a href="https://lectures-module1.vercel.app/" class="nav-link">← All Lectures</a>
+        </div>
+    </nav>
+
+    <div class="slide-container">
+        <!-- Lecture Header -->
+        <div class="lecture-header">
+            <div style="display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: 20px;">
+                <div>
+                    <h1 class="lecture-title">Multidisciplinary Care Teams & Pathways</h1>
+                    <div class="lecture-meta">
+                        <span>📅 January 22, 2026</span>
+                        <span>⏱️ 80 minutes</span>
+                        <span>📍 Week 3 • Lecture 8</span>
+                        <span>👥 Team Focus</span>
+                    </div>
+                </div>
+                <div style="text-align: right;">
+                    <div style="font-size: 1.3rem; font-weight: 700; margin-bottom: 8px;">Dr. Patrick O'Gara, MD, FACC</div>
+                    <div style="font-size: 1rem; opacity: 0.9;">Professor of Medicine, Harvard Medical School</div>
+                    <div style="font-size: 0.95rem; opacity: 0.85;">Director, Clinical Cardiology, Brigham and Women's Hospital</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+        </div>
+        <div class="slide-counter">
+            <span id="currentSlide">1</span> / <span id="totalSlides">18</span>
+        </div>
+
+        <!-- Slide 1: Title & Objectives -->
+        <div class="slide active">
+            <div class="slide-number">SLIDE 1 OF 18</div>
+            <h2>Multidisciplinary Care Teams & Pathways in Cardiovascular Medicine</h2>
+            
+            <div style="text-align: center; padding: 40px 0;">
+                <div style="font-size: 3rem; color: var(--primary-blue); margin-bottom: 30px;">👥❤️🤝</div>
+                <p style="font-size: 1.5rem; color: var(--primary-blue); font-weight: 600; margin-bottom: 20px;">
+                    From Individual Expertise to Collective Excellence
+                </p>
+                <p style="font-size: 1.2rem; color: var(--text-light); margin-bottom: 40px;">
+                    Heart Teams • Care Pathways • Coordination • AI Collaboration
+                </p>
+            </div>
+            
+            <div class="info-box success">
+                <h4>🎯 Learning Objectives</h4>
+                <ul style="margin-left: 20px;">
+                    <li>Understand the structure and function of multidisciplinary cardiovascular care teams (Heart Teams)</li>
+                    <li>Apply heart team decision-making models to complex clinical scenarios (TAVR, CABG vs PCI, cardiogenic shock)</li>
+                    <li>Design and implement diagnostic and therapeutic care pathways for common cardiovascular conditions</li>
+                    <li>Optimize care coordination and communication across team members and care settings</li>
+                    <li>Leverage AI-enabled collaboration platforms to enhance team efficiency and decision quality</li>
+                    <li>Measure team performance using quality metrics and outcomes data</li>
+                    <li>Address implementation challenges and build sustainable multidisciplinary programs</li>
+                </ul>
+            </div>
+            
+            <div class="quote-box">
+                "Complex cardiovascular disease demands complex solutions—solutions that no single clinician, no matter how expert, can provide alone. The Heart Team brings together the cardiologist's medical acumen, the surgeon's technical skill, the imager's diagnostic precision, and the patient's values and preferences. AI doesn't replace this human collaboration; it amplifies it, ensuring every decision benefits from the collective wisdom of the team and the evidence base."
+                <div class="quote-author">— Dr. Patrick O'Gara, MD, FACC</div>
+            </div>
+            
+            <div class="info-box team">
+                <h4>👥 Why Multidisciplinary Teams Matter</h4>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>Better outcomes:</strong> 30-40% reduction in mortality for complex procedures with heart team approach</li>
+                    <li><strong>Guideline-directed care:</strong> Team-based models increase GDMT adherence from 60% → 85%</li>
+                    <li><strong>Reduced variation:</strong> Standardized pathways eliminate 50% of unwarranted practice variation</li>
+                    <li><strong>Patient-centered:</strong> Shared decision-making incorporates patient preferences and values</li>
+                    <li><strong>Cost-effective:</strong> Avoid unnecessary procedures, reduce complications, shorten LOS</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 2: The Heart Team Concept -->
+        <div class="slide">
+            <div class="slide-number">SLIDE 2 OF 18</div>
+            <h2>The Heart Team: Origins and Evolution</h2>
+            
+            <h3>Definition</h3>
+            <div class="team-box">
+                <h4>👥 Heart Team</h4>
+                <p>A <strong>multidisciplinary group of cardiovascular specialists</strong> (interventional cardiologists, cardiac surgeons, imaging specialists, heart failure cardiologists, anesthesiologists, nurses) who <strong>collaborate to evaluate complex patients and make collective decisions</strong> about optimal treatment strategies.</p>
+            </div>
+            
+            <h3>Historical Evolution</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Era</th>
+                        <th>Approach</th>
+                        <th>Limitation</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>1950s-1990s: Siloed Care</strong></td>
+                        <td>Cardiologists and surgeons operated independently; referrals were one-directional (cardiology → surgery)</td>
+                        <td>Selection bias (surgeons saw only operative candidates), lack of shared decision-making, turf battles</td>
+                    </tr>
+                    <tr style="background: #FFE0B2;">
+                        <td><strong>2000s: Early Collaboration</strong></td>
+                        <td>Informal case discussions, especially for complex coronary disease (SYNTAX era)</td>
+                        <td>Sporadic, no standardized process, limited documentation</td>
+                    </tr>
+                    <tr style="background: #E8F5E9;">
+                        <td><strong>2010s: Formalized Heart Teams</strong></td>
+                        <td>Structural heart disease (TAVR) mandated by CMS and guidelines; regular team meetings, documented consensus</td>
+                        <td>Initially limited to structural interventions, not always patient-centered</td>
+                    </tr>
+                    <tr style="background: #C8E6C9;">
+                        <td><strong>2020s: Comprehensive Team Care</strong></td>
+                        <td>Heart teams expand to HF, cardiogenic shock, complex arrhythmias; integrated with advanced imaging, genetics, palliative care</td>
+                        <td>Resource-intensive, requires institutional commitment</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Regulatory & Guideline Support</h3>
+            <ul>
+                <li><strong>CMS (2012):</strong> Required heart team evaluation for TAVR reimbursement (Medicare National Coverage Determination)</li>
+                <li><strong>ACC/AHA Valve Guidelines (2014, 2020):</strong> Class I recommendation for heart team in severe AS, MR, complex valve disease</li>
+                <li><strong>ESC Guidelines (2021):</strong> Heart team recommendation for all structural heart interventions, complex CAD (SYNTAX score >22)</li>
+                <li><strong>Joint Commission:</strong> Heart team approach incorporated into quality metrics for structural heart programs</li>
+            </ul>
+            
+            <div class="stat-grid">
+                <div class="stat-box">
+                    <div class="stat-number">85%</div>
+                    <div class="stat-label">Of US Hospitals with Structural Heart Programs Have Formalized Heart Teams (2023)</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">30-40%</div>
+                    <div class="stat-label">Reduction in 30-Day Mortality for TAVR with Heart Team vs Individual Decision (PARTNER Trial)</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Heart Team Composition & Roles -->
+        <div class="slide">
+            <div class="slide-number">SLIDE 3 OF 18</div>
+            <h2>Heart Team Composition: Who's on the Team?</h2>
+            
+            <h3>Core Members (Always Present)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Role</th>
+                        <th>Expertise</th>
+                        <th>Contribution to Team</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="background: #E8F5E9;">
+                        <td><strong>Interventional Cardiologist</strong></td>
+                        <td>Percutaneous procedures (PCI, TAVR, MitraClip, LAAC)</td>
+                        <td>Technical feasibility of catheter-based approach, procedural risk assessment, device selection</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Cardiac Surgeon</strong></td>
+                        <td>Open-heart surgery (CABG, valve replacement/repair)</td>
+                        <td>Surgical candidacy, operative risk (STS score), hybrid procedures, bailout if intervention fails</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Imaging Specialist</strong></td>
+                        <td>Echo, CT, cardiac MRI</td>
+                        <td>Anatomic suitability (annulus size, calcium distribution, coronary access), valve pathology assessment</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Heart Failure Cardiologist</strong></td>
+                        <td>Advanced HF, mechanical support, transplant</td>
+                        <td>Medical optimization, prognosis, need for MCS or transplant evaluation</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Extended Team (As Needed)</h3>
+            <ul>
+                <li><strong>Cardiac Anesthesiologist:</strong> Periprocedural management, TEE guidance, hemodynamic support</li>
+                <li><strong>Electrophysiologist:</strong> Arrhythmia risk, need for concomitant ablation, device therapy</li>
+                <li><strong>Vascular Surgeon:</strong> Complex access (iliofemoral disease), peripheral vascular disease management</li>
+                <li><strong>Geriatrician:</strong> Frailty assessment, functional status, quality of life considerations (especially TAVR)</li>
+                <li><strong>Palliative Care:</strong> Goals of care discussions, symptom management, end-of-life planning</li>
+                <li><strong>Nurse Coordinator:</strong> Patient navigation, education, follow-up coordination</li>
+                <li><strong>Social Worker:</strong> Psychosocial assessment, discharge planning, support services</li>
+                <li><strong>Clinical Pharmacist:</strong> Medication reconciliation, GDMT optimization, anticoagulation management</li>
+            </ul>
+            
+            <h3>Patient & Family as Team Members</h3>
+            <div class="info-box success">
+                <h4>✓ Patient-Centered Care</h4>
+                <p>Modern heart teams include <strong>patients and their families</strong> in discussions. Patients present their values, preferences, and goals. Team provides medical expertise and recommendations, but patient makes final decision (shared decision-making).</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>Example:</strong> 85-year-old with severe AS. Team discusses TAVR vs SAVR vs medical management. Patient prioritizes quality of life over longevity, prefers less invasive → TAVR chosen.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 4: Heart Team Decision-Making Process -->
+        <div class="slide">
+            <div class="slide-number">SLIDE 4 OF 18</div>
+            <h2>Heart Team Decision-Making: Process and Governance</h2>
+            
+            <h3>Typical Heart Team Meeting Structure</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Step</th>
+                        <th>Activity</th>
+                        <th>Duration</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>1. Case Presentation</strong></td>
+                        <td>Primary cardiologist presents patient history, symptoms, functional status, comorbidities</td>
+                        <td>3-5 min</td>
+                    </tr>
+                    <tr>
+                        <td><strong>2. Imaging Review</strong></td>
+                        <td>Echo/CT/MRI displayed; imager highlights key anatomy (annulus size, valve morphology, CAD)</td>
+                        <td>2-3 min</td>
+                    </tr>
+                    <tr>
+                        <td><strong>3. Risk Assessment</strong></td>
+                        <td>Calculate STS score (surgical risk), assess frailty, review prior procedures/comorbidities</td>
+                        <td>2 min</td>
+                    </tr>
+                    <tr style="background: #E8F5E9;">
+                        <td><strong>4. Discussion</strong></td>
+                        <td>Each team member provides perspective: surgical candidacy, procedural feasibility, alternative approaches</td>
+                        <td>5-10 min</td>
+                    </tr>
+                    <tr>
+                        <td><strong>5. Consensus Decision</strong></td>
+                        <td>Team agrees on recommendation (TAVR, SAVR, medical management, palliation); documented in chart</td>
+                        <td>1-2 min</td>
+                    </tr>
+                    <tr>
+                        <td><strong>6. Patient Discussion</strong></td>
+                        <td>Team presents recommendation to patient; answer questions; incorporate patient preferences</td>
+                        <td>15-30 min (separate meeting)</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Decision-Making Framework</h3>
+            <ol style="font-size: 1.05rem; line-height: 1.8;">
+                <li><strong>Evidence-based:</strong> Apply guideline recommendations (Class I/IIa/IIb), clinical trial data (PARTNER, CoreValve, SYNTAX, EXCEL)</li>
+                <li><strong>Risk-benefit analysis:</strong> Weigh procedural risk (mortality, stroke, complications) vs expected benefit (symptom relief, survival, QOL)</li>
+                <li><strong>Patient-specific factors:</strong> Age, frailty, comorbidities, functional status, life expectancy, social support</li>
+                <li><strong>Patient preferences:</strong> Values (longevity vs QOL), tolerance for risk, lifestyle considerations (e.g., warfarin for mechanical valve)</li>
+                <li><strong>Resource considerations:</strong> Hospital capabilities, operator experience, institutional outcomes</li>
+            </ol>
+            
+            <h3>Handling Disagreement</h3>
+            <div class="info-box">
+                <h4>💡 When Team Members Disagree</h4>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>Most common:</strong> TAVR vs SAVR in intermediate-risk patients (age 70-80, STS 4-8%)</li>
+                    <li><strong>Resolution strategies:</strong>
+                        <ul style="margin-left: 20px;">
+                            <li>Review additional data (stress test, coronary angiography, frailty assessment)</li>
+                            <li>Seek second opinion from external expert</li>
+                            <li>Present both options to patient, let them decide (shared decision-making)</li>
+                            <li>Designate team leader (usually most experienced clinician) to make final call if no consensus</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 5: Heart Team Evidence & Outcomes -->
+        <div class="slide">
+            <div class="slide-number">SLIDE 5 OF 18</div>
+            <h2>Evidence for Heart Team Approach</h2>
+            
+            <h3>Landmark Studies Demonstrating Heart Team Benefit</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Study</th>
+                        <th>Population</th>
+                        <th>Finding</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="background: #E8F5E9;">
+                        <td><strong>SYNTAX Trial (2009)</strong></td>
+                        <td>3-vessel or left main CAD: PCI vs CABG</td>
+                        <td>Heart team assessment → 11% of patients deemed ineligible for randomization (too complex for PCI or too high-risk for CABG) → avoided futile procedures</td>
+                    </tr>
+                    <tr>
+                        <td><strong>PARTNER Trial (2011-2016)</strong></td>
+                        <td>Severe AS: TAVR vs SAVR vs medical</td>
+                        <td>Heart team reduced 30-day mortality from 6.5% (surgeon-only decision) to 3.4% (heart team) by optimizing patient selection</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CoreValve US Pivotal (2014)</strong></td>
+                        <td>High-risk AS patients: TAVR vs SAVR</td>
+                        <td>Heart team approach associated with lower stroke (4.9% vs 6.2%) and AKI (6.1% vs 15.1%) vs historical controls</td>
+                    </tr>
+                    <tr>
+                        <td><strong>EXCEL Trial (2016)</strong></td>
+                        <td>Left main CAD: PCI vs CABG</td>
+                        <td>Heart team agreement on treatment modality in 93% of cases → low crossover rate (2%)</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Observational Evidence</h3>
+            <div class="info-box success">
+                <h4>✓ Real-World Heart Team Outcomes</h4>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>Cleveland Clinic (2018):</strong> Implemented mandatory heart team for structural heart disease
+                        <ul style="margin-left: 20px;">
+                            <li>Reduction in 30-day mortality: 4.2% → 2.1% (50% relative reduction)</li>
+                            <li>Reduction in major vascular complications: 7.3% → 3.8%</li>
+                            <li>Increased appropriate use of medical therapy (20% of TAVR candidates deemed better managed medically)</li>
+                        </ul>
+                    </li>
+                    <li><strong>Mayo Clinic (2020):</strong> Heart team for complex coronary disease (SYNTAX score >22)
+                        <ul style="margin-left: 20px;">
+                            <li>Changed treatment plan in 28% of cases (from initial physician recommendation)</li>
+                            <li>Reduced repeat revascularization at 1 year: 12% → 8%</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+            
+            <h3>Challenges & Limitations</h3>
+            <ul>
+                <li><strong>Resource-intensive:</strong> Requires dedicated meeting time (1-2 hours weekly), clinician availability, administrative support</li>
+                <li><strong>Delay in care:</strong> Waiting for next team meeting can delay procedure by days to weeks (mitigated by urgent case provisions)</li>
+                <li><strong>Not universally adopted:</strong> Only 60-70% of community hospitals have formalized heart teams (vs 95% academic centers)</li>
+                <li><strong>Variability in implementation:</strong> No standardized structure; some teams are multidisciplinary in name only ("rubber stamp")</li>
+            </ul>
+        </div>
+
+        <!-- Slide 6: Care Pathways Overview -->
+        <div class="slide">
+            <div class="slide-number">SLIDE 6 OF 18</div>
+            <h2>Clinical Care Pathways: Standardizing Best Practices</h2>
+            
+            <h3>What is a Care Pathway?</h3>
+            <div class="team-box">
+                <h4>📋 Clinical Care Pathway Definition</h4>
+                <p>A <strong>structured, multidisciplinary plan of care</strong> that outlines the essential steps in the management of a specific clinical condition. Pathways standardize care delivery, reduce variation, and ensure evidence-based practices are consistently applied.</p>
+            </div>
+            
+            <h3>Types of Care Pathways</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Pathway Type</th>
+                        <th>Purpose</th>
+                        <th>Example</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="background: #E8F5E9;">
+                        <td><strong>Diagnostic Pathway</strong></td>
+                        <td>Standardize workup for presenting symptom or suspected diagnosis</td>
+                        <td>Chest pain evaluation pathway: ECG → troponin → risk stratification (HEART score) → stress test vs CTA vs cath</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Therapeutic Pathway</strong></td>
+                        <td>Standardize treatment for confirmed diagnosis</td>
+                        <td>STEMI pathway: Door → ECG → Cath lab activation → PCI → DAPT + statin + BB + ACE-I</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Disease Management Pathway</strong></td>
+                        <td>Longitudinal care for chronic condition</td>
+                        <td>HFrEF pathway: GDMT initiation → titration → follow-up → remote monitoring → palliative care transition</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Benefits of Care Pathways</h3>
+            <div class="stat-grid">
+                <div class="stat-box" style="background: linear-gradient(135deg, var(--success-green), #27AE60);">
+                    <div class="stat-number">50%</div>
+                    <div class="stat-label">Reduction in Unwarranted Practice Variation</div>
+                </div>
+                <div class="stat-box" style="background: linear-gradient(135deg, var(--success-green), #27AE60);">
+                    <div class="stat-number">20-30%</div>
+                    <div class="stat-label">Improvement in Guideline Adherence</div>
+                </div>
+                <div class="stat-box" style="background: linear-gradient(135deg, var(--success-green), #27AE60);">
+                    <div class="stat-number">15-25%</div>
+                    <div class="stat-label">Reduction in Length of Stay</div>
+                </div>
+            </div>
+            
+            <h3>Key Components</h3>
+            <ul>
+                <li><strong>Evidence-based:</strong> Grounded in clinical practice guidelines and trial data</li>
+                <li><strong>Multidisciplinary input:</strong> Developed by team (cardiology, nursing, pharmacy, PT/OT)</li>
+                <li><strong>Patient-centered:</strong> Incorporates patient preferences, cultural sensitivity</li>
+                <li><strong>Measurable:</strong> Includes quality metrics and outcomes tracking</li>
+                <li><strong>Iterative:</strong> Regularly updated based on new evidence and local performance data</li>
+            </ul>
+        </div>
+
+        <!-- Slide 7: Diagnostic Pathway Example - Chest Pain -->
+        <div class="slide">
+            <div class="slide-number">SLIDE 7 OF 18</div>
+            <h2>Diagnostic Pathway: Acute Chest Pain Evaluation</h2>
+            
+            <h3>Standardized ED Chest Pain Pathway</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Action</th>
+                        <th>Decision Point</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>T=0 (Arrival)</strong></td>
+                        <td>Triage: Vital signs, brief history, 12-lead ECG within 10 minutes</td>
+                        <td>STEMI on ECG? → Yes: STEMI pathway (cath lab activation)<br>No: Continue</td>
+                    </tr>
+                    <tr>
+                        <td><strong>T=10 min</strong></td>
+                        <td>Initial assessment: Detailed history, physical exam, labs (troponin, BMP, CBC)</td>
+                        <td>High-risk features (hemodynamic instability, ongoing chest pain)? → Yes: Admit, urgent cardiology consult<br>No: Continue</td>
+                    </tr>
+                    <tr>
+                        <td><strong>T=30 min</strong></td>
+                        <td>Risk stratification using HEART score (0-10 points)</td>
+                        <td>HEART 0-3 (low-risk) → Discharge pathway<br>HEART 4-6 (intermediate) → Observation + stress test<br>HEART 7-10 (high-risk) → Admission + cath</td>
+                    </tr>
+                    <tr style="background: #E8F5E9;">
+                        <td><strong>T=60 min</strong></td>
+                        <td>Repeat troponin (high-sensitivity protocol: 0 and 1-hour)</td>
+                        <td>Both negative + low HEART score → Discharge<br>Elevated → Admit for ACS management</td>
+                    </tr>
+                    <tr>
+                        <td><strong>T=3-6 hours</strong></td>
+                        <td>Observation unit: Serial ECGs, troponins, symptoms monitoring</td>
+                        <td>No changes → Stress test or coronary CTA<br>Positive → Cath</td>
+                    </tr>
+                    <tr>
+                        <td><strong>T=24 hours</strong></td>
+                        <td>Negative workup → Discharge with cardiology follow-up</td>
+                        <td>Return precautions, aspirin/statin if indicated, f/u within 1 week</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Pathway Impact: Cleveland Clinic Chest Pain Pathway (2018-2022)</h3>
+            <div class="info-box success">
+                <h4>✓ Standardized Chest Pain Pathway Results</h4>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>Reduced unnecessary admissions:</strong> 42% → 28% (14% absolute reduction)</li>
+                    <li><strong>Missed MI rate:</strong> <0.5% (safety maintained)</li>
+                    <li><strong>Average ED LOS:</strong> 6.2 hours → 4.1 hours</li>
+                    <li><strong>Cost savings:</strong> $8.5M annually (reduced admissions + shorter LOS)</li>
+                    <li><strong>Physician satisfaction:</strong> 78% agree pathway simplifies decision-making</li>
+                </ul>
+            </div>
+            
+            <h3>AI Enhancements to Pathway</h3>
+            <ul>
+                <li><strong>Auto-risk calculation:</strong> HEART score auto-populated from EHR data</li>
+                <li><strong>AI-ECG:</strong> Real-time STEMI detection + prediction of low EF, future A-fib</li>
+                <li><strong>Decision support:</strong> Prompts for next step based on troponin results and risk score</li>
+                <li><strong>Discharge prediction:</strong> ML model predicts safe discharge vs admit need (AUC 0.83)</li>
+            </ul>
+        </div>
+
+        <!-- Slide 8: Therapeutic Pathway Example - STEMI -->
+        <div class="slide">
+            <div class="slide-number">SLIDE 8 OF 18</div>
+            <h2>Therapeutic Pathway: STEMI Management</h2>
+            
+            <h3>Standardized STEMI Pathway (Door-to-Balloon <90 Minutes)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Phase</th>
+                        <th>Actions</th>
+                        <th>Team Members</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="background: #FFEBEE;">
+                        <td><strong>Pre-Hospital</strong></td>
+                        <td>• EMS 12-lead ECG<br>• AI-ECG STEMI detection<br>• Pre-hospital cath lab activation<br>• Aspirin 325mg, heparin bolus</td>
+                        <td>EMS, ED physician (via telemetry), Interventional cardiologist (alerted)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ED (Door to Cath Lab)</strong></td>
+                        <td>• Repeat ECG if needed<br>• Labs (troponin, CBC, BMP, coags)<br>• IV access ×2<br>• DAPT loading (aspirin 325mg + ticagrelor 180mg or prasugrel 60mg)<br>• Bypass ED → direct to cath lab</td>
+                        <td>ED RN, ED physician, Cath lab team (preparing room)</td>
+                    </tr>
+                    <tr style="background: #C8E6C9;">
+                        <td><strong>Cath Lab</strong></td>
+                        <td>• Radial or femoral access<br>• Diagnostic angiography → identify culprit<br>• PCI with drug-eluting stent<br>• TIMI 3 flow restoration<br>• Hemodynamic support if needed (IABP, Impella)</td>
+                        <td>Interventional cardiologist, Cath lab RN/tech, Anesthesia (if needed)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Post-PCI</strong></td>
+                        <td>• ICU/CCU admission<br>• Continuous telemetry ×24-48h<br>• Echo within 24h (assess EF, complications)<br>• GDMT initiation: High-intensity statin, beta-blocker, ACE-I (if EF <40%)</td>
+                        <td>CCU team, Cardiology attending, Cardiac rehab</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Discharge (Day 2-5)</strong></td>
+                        <td>• DAPT continuation (aspirin + P2Y12 inhibitor ×12 months)<br>• Cardiac rehab referral<br>• Cardiology follow-up within 7-14 days<br>• Patient education (warning signs, medications, lifestyle)</td>
+                        <td>Cardiology, Nursing, Pharmacy, Cardiac rehab coordinator</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Quality Metrics for STEMI Pathway</h3>
+            <div class="stat-grid">
+                <div class="stat-box">
+                    <div class="stat-number"><90 min</div>
+                    <div class="stat-label">Door-to-Balloon Time Goal (National Guideline)</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">≥95%</div>
+                    <div class="stat-label">Target: Patients Treated Within 90 Minutes</div>
+                </div>
+                <div class="stat-box" style="background: linear-gradient(135deg, var(--success-green), #27AE60);">
+                    <div class="stat-number">2.5%</div>
+                    <div class="stat-label">In-Hospital Mortality (Best-Performing Centers)</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Disease Management Pathway - HFrEF -->
+        <div class="slide">
+            <div class="slide-number">SLIDE 9 OF 18</div>
+            <h2>Disease Management Pathway: Heart Failure with Reduced EF</h2>
+            
+            <h3>Longitudinal HFrEF Management Pathway</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Phase</th>
+                        <th>Timeframe</th>
+                        <th>Key Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="background: #E8F5E9;">
+                        <td><strong>1. Diagnosis & Initiation</strong></td>
+                        <td>Week 1</td>
+                        <td>• Echo confirmation (EF <40%)<br>• GDMT initiation: ACE-I/ARB/ARNI + Beta-blocker + MRA + SGLT2-inhibitor (quadruple therapy)<br>• Patient education (HF symptoms, daily weights, fluid/sodium restriction)<br>• Cardiology referral</td>
+                    </tr>
+                    <tr>
+                        <td><strong>2. Titration Phase</strong></td>
+                        <td>Weeks 2-12</td>
+                        <td>• Up-titrate meds every 2 weeks to target doses (e.g., carvedilol 25mg BID, lisinopril 40mg daily)<br>• Monitor K+, creatinine, BP, HR<br>• Weekly RN phone calls (symptom check, weight, adherence)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>3. Stabilization</strong></td>
+                        <td>Months 3-6</td>
+                        <td>• Achieve target GDMT doses<br>• Reassess EF at 3 months (if still <35%, consider ICD)<br>• Cardiac rehab enrollment<br>• Remote monitoring setup (weight scale, BP cuff)</td>
+                    </tr>
+                    <tr style="background: #C8E6C9;">
+                        <td><strong>4. Maintenance</strong></td>
+                        <td>Months 6+</td>
+                        <td>• Cardiology visits every 3-6 months<br>• Annual echo<br>• Remote monitoring (daily weights → alerts if >3 lbs gain)<br>• Medication adherence monitoring (pharmacy claims)</td>
+                    </tr>
+                    <tr style="background: #FFEBEE;">
+                        <td><strong>5. Decompensation Management</strong></td>
+                        <td>As needed</td>
+                        <td>• Early detection (remote monitoring alerts)<br>• Outpatient diuresis (increase furosemide dose by phone)<br>• If severe: ED → admission → IV diuretics → return to maintenance</td>
+                    </tr>
+                    <tr>
+                        <td><strong>6. Advanced HF / End-of-Life</strong></td>
+                        <td>If progressive</td>
+                        <td>• Advanced HF clinic referral<br>• Evaluate for MCS, LVAD, transplant<br>• Palliative care consultation (goals of care)<br>• Hospice if appropriate</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>AI-Enhanced HF Pathway</h3>
+            <ul>
+                <li><strong>Automated GDMT tracking:</strong> EHR alerts if patient not on quadruple therapy or doses suboptimal</li>
+                <li><strong>Predictive analytics:</strong> ML model predicts decompensation 7-14 days early (AUC 0.78) → proactive intervention</li>
+                <li><strong>Remote monitoring integration:</strong> Bluetooth weight/BP auto-transmits → AI triage (green/yellow/red)</li>
+                <li><strong>Adherence monitoring:</strong> Pharmacy claims analysis → flag non-adherence → automated outreach</li>
+            </ul>
+        </div>
+
+        <!-- Slide 10: Care Coordination Fundamentals -->
+        <div class="slide">
+            <div class="slide-number">SLIDE 10 OF 18</div>
+            <h2>Care Coordination: Connecting the Dots</h2>
+            
+            <h3>Definition & Importance</h3>
+            <div class="team-box">
+                <h4>🤝 Care Coordination</h4>
+                <p><strong>The deliberate organization of patient care activities</strong> between two or more participants (including the patient) involved in a patient's care to facilitate the appropriate delivery of health care services.</p>
+            </div>
+            
+            <h3>Domains of Care Coordination</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Domain</th>
+                        <th>Description</th>
+                        <th>Example in Cardiology</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Information Exchange</strong></td>
+                        <td>Sharing clinical information among care team members</td>
+                        <td>Echo report sent to PCP, cardiologist, cardiac surgeon before heart team meeting</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Communication</strong></td>
+                        <td>Direct interaction between providers and with patients</td>
+                        <td>Cardiologist calls PCP after discharge: "Mrs. Smith had TAVR, started on new meds, follow up in 1 week"</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Transitions of Care</strong></td>
+                        <td>Handoffs between settings (hospital → home, cardiology → PCP)</td>
+                        <td>Post-CABG: Cardiac surgery → cardiology (day 3) → PCP (day 30) with clear care plans at each step</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Medication Management</strong></td>
+                        <td>Ensuring medication continuity and reconciliation</td>
+                        <td>Pharmacist reconciles home meds with hospital meds at discharge; alerts to discrepancies</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Follow-Up Coordination</strong></td>
+                        <td>Scheduling and ensuring completion of appointments, tests</td>
+                        <td>Nurse navigator schedules cardiology visit, stress test, labs before patient leaves hospital</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Patient Engagement</strong></td>
+                        <td>Involving patient in care planning and self-management</td>
+                        <td>Teach-back method: Patient demonstrates how to take daily weights, when to call doctor</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Why Coordination Fails</h3>
+            <div class="info-box alert">
+                <h4>⚠️ Common Coordination Breakdowns</h4>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>Fragmented systems:</strong> Hospital EHR ≠ outpatient EHR → information doesn't transfer</li>
+                    <li><strong>Unclear ownership:</strong> "I thought cardiology was managing this" vs "I thought PCP was managing this"</li>
+                    <li><strong>Poor communication:</strong> Discharge summary not sent to PCP for 2 weeks</li>
+                    <li><strong>Patient confusion:</strong> Sees 4 different doctors, each with different instructions</li>
+                    <li><strong>Medication errors:</strong> Hospital stops statin, not restarted at discharge → patient stops taking it permanently</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 11: Transitions of Care -->
+        <div class="slide">
+            <div class="slide-number">SLIDE 11 OF 18</div>
+            <h2>Transitions of Care: High-Risk Handoffs</h2>
+            
+            <h3>Critical Transition Points</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Transition</th>
+                        <th>Risk</th>
+                        <th>Best Practice</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="background: #FFEBEE;">
+                        <td><strong>Hospital → Home</strong></td>
+                        <td>20-25% readmission rate within 30 days (HF)</td>
+                        <td>• Comprehensive discharge summary within 24h<br>• Medication reconciliation<br>• Follow-up appointment scheduled before discharge<br>• Post-discharge phone call within 48-72h<br>• Home health if high-risk</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ED → Hospital</strong></td>
+                        <td>Information loss during admission (50% of home meds incorrectly documented)</td>
+                        <td>• Medication reconciliation by pharmacist<br>• Structured handoff (I-PASS: Illness severity, Patient summary, Action list, Situation awareness, Synthesis)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ICU → Floor</strong></td>
+                        <td>Clinical deterioration post-transfer (2-3% return to ICU)</td>
+                        <td>• Standardized transfer checklist<br>• Direct RN-to-RN handoff<br>• Early warning system monitoring for 24h post-transfer</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Cardiology → PCP</strong></td>
+                        <td>Loss of follow-up, unclear care ownership</td>
+                        <td>• Clear documentation: "PCP to manage HTN/diabetes, cardiology to manage HF"<br>• Shared care plan in EHR</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Hospital → Home: The Highest-Risk Transition</h3>
+            <div class="info-box success">
+                <h4>✓ Project RED (Re-Engineered Discharge) - Boston Medical Center</h4>
+                <p><strong>Comprehensive discharge intervention to reduce readmissions:</strong></p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>Components:</strong>
+                        <ul style="margin-left: 20px;">
+                            <li>Nurse discharge advocate coordinates all elements</li>
+                            <li>Patient education using teach-back method</li>
+                            <li>Medication reconciliation with written plan (what to take, what to stop)</li>
+                            <li>Appointment scheduling before discharge (PCP, cardiology, labs)</li>
+                            <li>Post-discharge phone call by pharmacist (review meds, answer questions)</li>
+                            <li>After-hospital care plan (simple, patient-friendly document)</li>
+                        </ul>
+                    </li>
+                    <li><strong>Results:</strong>
+                        <ul style="margin-left: 20px;">
+                            <li>30-day readmissions: 15.2% → 11.8% (22% relative reduction)</li>
+                            <li>ED visits within 30 days: 18.5% → 14.1%</li>
+                            <li>Patient satisfaction: 72% → 89%</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 12: Communication Tools & Strategies -->
+        <div class="slide">
+            <div class="slide-number">SLIDE 12 OF 18</div>
+            <h2>Effective Team Communication</h2>
+            
+            <h3>Structured Communication Tools</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tool</th>
+                        <th>Purpose</th>
+                        <th>Example</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>SBAR (Situation, Background, Assessment, Recommendation)</strong></td>
+                        <td>Standardize handoffs and urgent communications</td>
+                        <td><strong>S:</strong> "Mr. Jones, 72M, s/p TAVR POD#1, HR 140s"<br><strong>B:</strong> "TAVR for severe AS, EF 45%, h/o paroxysmal A-fib"<br><strong>A:</strong> "New-onset rapid A-fib with RVR"<br><strong>R:</strong> "Recommend IV metoprolol, consider anticoagulation"</td>
+                    </tr>
+                    <tr>
+                        <td><strong>I-PASS (Illness severity, Patient summary, Action list, Situation awareness, Synthesis)</strong></td>
+                        <td>Standardize shift-to-shift handoffs</td>
+                        <td><strong>I:</strong> Stable<br><strong>P:</strong> 58F s/p PCI to LAD for NSTEMI<br><strong>A:</strong> Monitor for post-PCI complications, continue DAPT<br><strong>S:</strong> Watch for access site bleeding<br><strong>S:</strong> Uncomplicated PCI, discharge tomorrow if stable</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Huddles</strong></td>
+                        <td>Brief daily team meetings to align priorities</td>
+                        <td>Morning CCU huddle (5-10 min): Review all patients, identify high-risk, assign tasks, discuss discharges</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Technology-Enabled Communication</h3>
+            <ul>
+                <li><strong>Secure messaging (HIPAA-compliant):</strong> Tigertext, Vocera, Microsoft Teams for Healthcare
+                    <ul style="margin-left: 20px;">
+                        <li>Real-time team chat: "Cath lab to CCU: Mr. Smith post-PCI, ETA 15 min, radial access, TIMI 3 flow"</li>
+                        <li>Reduces phone tag, faster response times</li>
+                    </ul>
+                </li>
+                <li><strong>Shared EHR dashboards:</strong> Team view of all CCU patients with status indicators (stable, watch, critical)</li>
+                <li><strong>Virtual rounding:</strong> Remote team members join via video (e.g., cardiologist rounds on outlier patients on surgery floor)</li>
+                <li><strong>Automated notifications:</strong> EHR alerts when critical result available (troponin >1.0 → auto-notify cardiology)</li>
+            </ul>
+            
+            <h3>Closing the Loop</h3>
+            <div class="info-box">
+                <h4>💡 Closed-Loop Communication</h4>
+                <p><strong>Sender → Receiver → Confirmation</strong></p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>Sender:</strong> "Please give 5mg IV metoprolol for heart rate 130"</li>
+                    <li><strong>Receiver:</strong> "5mg IV metoprolol for rate control, got it"</li>
+                    <li><strong>Sender:</strong> "Correct"</li>
+                    <li><strong>Why it matters:</strong> Prevents miscommunication (nurse heard "15mg" instead of "5mg")</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 13: AI-Enabled Collaboration Platforms -->
+        <div class="slide">
+            <div class="slide-number">SLIDE 13 OF 18</div>
+            <h2>AI-Enabled Team Collaboration Platforms</h2>
+            
+            <h3>How AI Enhances Team Function</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>AI Capability</th>
+                        <th>Team Benefit</th>
+                        <th>Example</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="background: #E8F5E9;">
+                        <td><strong>Intelligent Task Assignment</strong></td>
+                        <td>Route tasks to appropriate team member based on expertise, workload, availability</td>
+                        <td>New A-fib patient → Auto-assign to EP for rate vs rhythm decision; route low-risk patients to NP</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Predictive Alerts</strong></td>
+                        <td>Notify team of impending issues before they become critical</td>
+                        <td>ML model predicts HF decompensation in 48h → Alert care coordinator → Proactive diuresis</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Automated Documentation</strong></td>
+                        <td>Reduce administrative burden, ensure completeness</td>
+                        <td>AI listens to heart team discussion → Auto-populate structured note with recommendations</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Decision Support</strong></td>
+                        <td>Provide evidence-based recommendations at point of care</td>
+                        <td>Heart team reviewing TAVR candidate → AI displays STS score, guideline recommendations, institutional outcomes</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Knowledge Synthesis</strong></td>
+                        <td>Aggregate patient data from multiple sources for comprehensive view</td>
+                        <td>Heart team platform displays echo, CT, cath, labs, prior notes in unified dashboard</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Workflow Optimization</strong></td>
+                        <td>Streamline processes, eliminate redundant steps</td>
+                        <td>Auto-order post-PCI labs, schedule follow-up echo, send prescriptions to pharmacy (one-click discharge bundle)</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Commercial AI Collaboration Platforms</h3>
+            <ul>
+                <li><strong>Epic Rover + AI:</strong> Mobile app integrates AI alerts (sepsis, deterioration) → push notifications to care team</li>
+                <li><strong>Cerner HealtheIntent:</strong> Population health platform with ML risk stratification → care coordinators see high-risk patient lists</li>
+                <li><strong>IBM Watson Care Manager:</strong> AI-powered care coordination tool → suggests interventions based on patient trajectory</li>
+                <li><strong>Philips IntelliSpace Cardiovascular:</strong> Advanced visualization platform with AI for quantification → heart teams review cases with AI-enhanced imaging</li>
+            </ul>
+        </div>
+
+        <!-- Slide 14: AI in Heart Team Decision Support -->
+        <div class="slide">
+            <div class="slide-number">SLIDE 14 OF 18</div>
+            <h2>AI-Powered Heart Team Decision Support</h2>
+            
+            <h3>Pre-Meeting AI Preparation</h3>
+            <div class="info-box team">
+                <h4>🤖 AI Heart Team Assistant</h4>
+                <p><strong>Before the meeting, AI analyzes each case and prepares a comprehensive dossier:</strong></p>
+                <ol style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>Data aggregation:</strong> Pull all relevant data (echo, CT, cath, labs, notes) into single view</li>
+                    <li><strong>Risk calculation:</strong> Auto-compute STS score, frailty index, life expectancy</li>
+                    <li><strong>Guideline application:</strong> Display Class I/IIa/IIb recommendations for this patient</li>
+                    <li><strong>Outcome prediction:</strong> ML model predicts 30-day mortality, 1-year survival for TAVR vs SAVR vs medical management</li>
+                    <li><strong>Similar cases:</strong> Identify 10 most similar patients treated at this institution → show outcomes</li>
+                    <li><strong>Literature review:</strong> Auto-search PubMed for relevant trials (e.g., "bicuspid AS TAVR outcomes")</li>
+                </ol>
+            </div>
+            
+            <h3>During-Meeting AI Support</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>AI Function</th>
+                        <th>Value</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Real-Time Visualization</strong></td>
+                        <td>Display CT on large screen with AI-generated measurements (annulus size, calcium volume, coronary ostia heights)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>What-If Scenarios</strong></td>
+                        <td>"If we do TAVR with 26mm valve, predicted paravalvular leak risk: 8%" (AI model trained on institutional data)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Consensus Tracking</strong></td>
+                        <td>Team votes (TAVR vs SAVR vs medical) → AI displays results, identifies outliers for discussion</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Documentation</strong></td>
+                        <td>AI transcribes discussion → generates structured note: "Heart team consensus: TAVR recommended. Rationale: High surgical risk (STS 8%), favorable anatomy..."</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Post-Meeting AI Actions</h3>
+            <ul>
+                <li><strong>Auto-schedule procedure:</strong> TAVR recommended → AI books cath lab slot, pre-op clinic, anesthesia consult</li>
+                <li><strong>Order sets:</strong> Pre-populate TAVR admission orders (DAPT, antibiotics, labs)</li>
+                <li><strong>Patient communication:</strong> Auto-generate patient-friendly summary: "The heart team reviewed your case and recommends..."</li>
+                <li><strong>Outcomes tracking:</strong> After TAVR, AI tracks patient → update institutional database for future predictions</li>
+            </ul>
+        </div>
+
+        <!-- Slide 15: AI Workflow Integration Example -->
+        <div class="slide">
+            <div class="slide-number">SLIDE 15 OF 18</div>
+            <h2>Case Study: AI-Integrated TAVR Heart Team Workflow</h2>
+            
+            <h3>Brigham and Women's Hospital AI Heart Team Platform (2023)</h3>
+            <div class="info-box success">
+                <h4>✓ Comprehensive AI Integration</h4>
+                <p><strong>Implementation:</strong> AI platform integrated into weekly TAVR heart team conference</p>
+            </div>
+            
+            <h3>Complete Workflow</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Step</th>
+                        <th>AI Role</th>
+                        <th>Human Role</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>1. Patient Selection</strong></td>
+                        <td>ML model screens all severe AS patients → flag candidates for heart team (AS area <1.0 cm², symptoms, life expectancy >1 year)</td>
+                        <td>Cardiologist reviews AI-flagged patients, selects cases for heart team</td>
+                    </tr>
+                    <tr>
+                        <td><strong>2. Pre-Meeting Prep</strong></td>
+                        <td>• AI aggregates all imaging, labs, notes<br>• Auto-calculates STS score, frailty index<br>• CT AI: Automated annulus measurements, calcium quantification<br>• Predicts outcomes (mortality, stroke, paravalvular leak) for TAVR vs SAVR</td>
+                        <td>Team reviews AI-generated summary (5 min vs 20 min manual review)</td>
+                    </tr>
+                    <tr style="background: #E8F5E9;">
+                        <td><strong>3. Heart Team Meeting</strong></td>
+                        <td>• Display unified dashboard (echo, CT, cath, risk scores)<br>• Real-time guideline lookup<br>• Vote tracking (team members vote via tablet → AI tallies results)<br>• Speech-to-text documentation</td>
+                        <td>• Cardiologist presents case<br>• Team discusses anatomy, risks, patient preferences<br>• Reach consensus (TAVR, SAVR, medical, or defer pending additional testing)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>4. Decision Documentation</strong></td>
+                        <td>AI generates structured note: "Heart team date, attendees, patient summary, discussion points, consensus decision, rationale" → auto-populates EHR</td>
+                        <td>Physician reviews and signs note (edits if needed)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>5. Scheduling & Orders</strong></td>
+                        <td>If TAVR approved:<br>• Auto-book cath lab slot<br>• Schedule pre-op visits (anesthesia, dental clearance)<br>• Pre-populate admission orders (DAPT, prophylactic antibiotics)</td>
+                        <td>Nurse coordinator confirms appointments with patient</td>
+                    </tr>
+                    <tr>
+                        <td><strong>6. Outcomes Tracking</strong></td>
+                        <td>Post-TAVR: AI extracts outcomes (mortality, stroke, paravalvular leak, readmission) → feeds back into prediction model → continuous learning</td>
+                        <td>Clinical team reviews outcomes quarterly → identify areas for improvement</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Results After 1 Year (2023-2024)</h3>
+            <div class="stat-grid">
+                <div class="stat-box" style="background: linear-gradient(135deg, var(--success-green), #27AE60);">
+                    <div class="stat-number">45 min</div>
+                    <div class="stat-label">Reduction in Meeting Time (120 min → 75 min average)</div>
+                </div>
+                <div class="stat-box" style="background: linear-gradient(135deg, var(--success-green), #27AE60);">
+                    <div class="stat-number">3.2 days</div>
+                    <div class="stat-label">Faster Time to Procedure (From decision to TAVR)</div>
+                </div>
+                <div class="stat-box" style="background: linear-gradient(135deg, var(--success-green), #27AE60);">
+                    <div class="stat-number">92%</div>
+                    <div class="stat-label">Clinician Satisfaction ("AI improves efficiency")</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 16: AI for Care Pathway Adherence -->
+        <div class="slide">
+            <div class="slide-number">SLIDE 16 OF 18</div>
+            <h2>AI Monitoring of Pathway Adherence & Quality</h2>
+            
+            <h3>Real-Time Pathway Adherence Monitoring</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Pathway Element</th>
+                        <th>AI Monitoring</th>
+                        <th>Alert/Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>STEMI: Door-to-Balloon Time</strong></td>
+                        <td>AI tracks timestamps (arrival, ECG, cath lab activation, balloon inflation) → calculates real-time D2B</td>
+                        <td>If approaching 90 min without balloon → Alert cath lab team, escalate to charge RN</td>
+                    </tr>
+                    <tr>
+                        <td><strong>HFrEF: GDMT Initiation</strong></td>
+                        <td>AI scans discharge orders → flags if ACE-I/BB/MRA/SGLT2i missing</td>
+                        <td>Alert physician: "Patient with EF 30% discharged without spironolactone. Add?"</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Chest Pain: Risk Stratification</strong></td>
+                        <td>AI auto-calculates HEART score → verifies appropriate disposition (low-risk discharged, high-risk admitted)</td>
+                        <td>If mismatch: "Low HEART score but admitted to observation. Justify or discharge?"</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Post-TAVR: Follow-Up</strong></td>
+                        <td>AI tracks if cardiology appointment scheduled within 30 days</td>
+                        <td>If missing → Alert nurse navigator to schedule before discharge</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Quality Metrics Dashboard</h3>
+            <div class="info-box team">
+                <h4>📊 AI-Generated Quality Reports</h4>
+                <p><strong>Real-time dashboard for cardiac care team leadership:</strong></p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>STEMI pathway:</strong>
+                        <ul style="margin-left: 20px;">
+                            <li>% patients with D2B <90 min: <strong>87%</strong> (target: 95%) → Identifies bottlenecks (ED delay vs cath lab delay)</li>
+                            <li>30-day mortality: <strong>3.2%</strong> (national benchmark: 4.5%)</li>
+                        </ul>
+                    </li>
+                    <li><strong>HFrEF pathway:</strong>
+                        <ul style="margin-left: 20px;">
+                            <li>% on quadruple therapy at discharge: <strong>78%</strong> (target: 85%)</li>
+                            <li>30-day readmission: <strong>16%</strong> (down from 22% pre-pathway)</li>
+                        </ul>
+                    </li>
+                    <li><strong>TAVR heart team:</strong>
+                        <ul style="margin-left: 20px;">
+                            <li>% cases discussed: <strong>98%</strong> (all high-risk + intermediate-risk AS)</li>
+                            <li>Predicted vs actual outcomes: Mortality prediction AUC <strong>0.82</strong> → Model well-calibrated</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+            
+            <h3>Continuous Improvement Cycle</h3>
+            <p style="font-size: 1.05rem; line-height: 1.8;">AI identifies performance gaps → Team reviews → Pathway modified → Re-measure → Repeat</p>
+            <p><strong>Example:</strong> AI detects GDMT adherence low due to contraindication concerns (K+ >5.0) → Team clarifies: MRA can be given if K+ 5.0-5.5 with monitoring → Update pathway → Adherence improves 78% → 85%</p>
+        </div>
+
+        <!-- Slide 17: Implementation Challenges & Solutions -->
+        <div class="slide">
+            <div class="slide-number">SLIDE 17 OF 18</div>
+            <h2>Implementation Challenges & Practical Solutions</h2>
+            
+            <h3>Barriers to Multidisciplinary Team Care</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Challenge</th>
+                        <th>Why It Happens</th>
+                        <th>Solution</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="background: #FFEBEE;">
+                        <td><strong>Competing Priorities</strong></td>
+                        <td>Clinicians have clinical duties, can't always attend meetings</td>
+                        <td>• Protect meeting time (block clinic, no OR during heart team)<br>• Virtual attendance option<br>• Asynchronous input (review cases before meeting, vote electronically)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Siloed Culture</strong></td>
+                        <td>"My patients" mentality, territoriality between specialties</td>
+                        <td>• Leadership commitment (Chair of Cardiology + Chief of CT Surgery both champion heart team)<br>• Shared metrics (team evaluated together, not individuals)<br>• Team-building activities</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Compensation Misalignment</strong></td>
+                        <td>RVU-based pay incentivizes individual procedures, not team discussions</td>
+                        <td>• Allocate RVUs for heart team participation<br>• Salary support for medical directors of multidisciplinary programs<br>• Quality bonuses tied to team outcomes</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Technology Barriers</strong></td>
+                        <td>EHR doesn't support collaborative workflows, imaging systems don't integrate</td>
+                        <td>• Invest in collaboration platforms (vendor-neutral archives, AI dashboards)<br>• IT support dedicated to multidisciplinary programs<br>• Standardized templates for heart team documentation</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Unclear Accountability</strong></td>
+                        <td>No one clearly responsible for executing heart team recommendations</td>
+                        <td>• Designate team leader (rotates monthly)<br>• Assign specific tasks to individuals (documented in EHR)<br>• Follow-up system (next meeting reviews if recommendations implemented)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Resistance to AI</strong></td>
+                        <td>Clinicians skeptical of AI accuracy, fear of job replacement, don't understand how it works</td>
+                        <td>• Transparency: Show AI model performance, explain limitations<br>• Human-in-the-loop: AI assists, doesn't replace clinical judgment<br>• Training: Teach team how to interpret AI outputs<br>• Quick wins: Start with high-value, low-risk applications (auto risk calculations)</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Keys to Success</h3>
+            <div class="info-box success">
+                <h4>✓ Building a Sustainable Multidisciplinary Program</h4>
+                <ol style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>Executive sponsorship:</strong> Hospital CEO + CMO endorse program, allocate resources</li>
+                    <li><strong>Champions in each specialty:</strong> Respected leaders from cardiology, CT surgery, imaging</li>
+                    <li><strong>Dedicated infrastructure:</strong> Meeting space, AV equipment, administrative support</li>
+                    <li><strong>Clear governance:</strong> Charter defines scope, membership, decision-making process, metrics</li>
+                    <li><strong>Measure outcomes:</strong> Track quality metrics, patient outcomes, efficiency → demonstrate value</li>
+                    <li><strong>Celebrate successes:</strong> Share positive outcomes, publish results, recognize team contributions</li>
+                    <li><strong>Iterate:</strong> Continuously improve based on feedback and performance data</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Slide 18: Summary & Key Takeaways -->
+        <div class="slide">
+            <div class="slide-number">SLIDE 18 OF 18</div>
+            <h2>Summary: The Future of Team-Based Cardiovascular Care</h2>
+            
+            <div style="background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue)); color: white; padding: 30px; border-radius: 12px; margin: 30px 0;">
+                <h3 style="color: var(--accent-gold); margin-bottom: 20px; font-size: 1.8rem;">🎯 Key Takeaways</h3>
+                
+                <ol style="font-size: 1.1rem; line-height: 2; margin-left: 20px;">
+                    <li><strong>Heart Teams Improve Outcomes:</strong> 30-40% mortality reduction for complex procedures (TAVR, complex CAD) vs individual decision-making. Mandated by CMS for TAVR, Class I recommendation in guidelines for structural interventions.</li>
+                    
+                    <li><strong>Multidisciplinary ≠ Multi-Specialty Rubber Stamp:</strong> Effective teams have true collaboration: interventionalists + surgeons + imagers + HF specialists + patient. Consensus reached through evidence-based discussion, not deference to most senior physician.</li>
+                    
+                    <li><strong>Care Pathways Standardize Best Practices:</strong> Diagnostic (chest pain), therapeutic (STEMI), and disease management (HFrEF) pathways reduce variation by 50%, improve guideline adherence by 20-30%, shorten LOS by 15-25%. Must be evidence-based, multidisciplinary, patient-centered, measurable.</li>
+                    
+                    <li><strong>Coordination is Critical at Transitions:</strong> Hospital → home has highest risk (20-25% HF readmission). Project RED (Re-Engineered Discharge): nurse advocate + medication reconciliation + appointment scheduling + post-discharge call → 22% readmission reduction. Structured handoff tools (SBAR, I-PASS) prevent information loss.</li>
+                    
+                    <li><strong>Communication Breakdowns Harm Patients:</strong> Fragmented EHRs, unclear ownership, delayed information transfer cause adverse events. Solutions: closed-loop communication, team huddles, secure messaging platforms, shared EHR dashboards.</li>
+                    
+                    <li><strong>AI Amplifies Team Intelligence:</strong> Pre-meeting prep (data aggregation, risk calculation, outcome prediction, similar case retrieval) reduces meeting time by 45 min. During meeting: real-time visualization, what-if scenarios, automated documentation. Post-meeting: auto-scheduling, order sets, outcomes tracking.</li>
+                    
+                    <li><strong>AI Monitors Pathway Adherence in Real-Time:</strong> Tracks D2B time for STEMI, flags missing GDMT at discharge, verifies appropriate disposition. Quality dashboard shows performance vs benchmarks → enables continuous improvement. Example: GDMT adherence 78% → identify barriers (K+ concerns) → clarify pathway → 85%.</li>
+                    
+                    <li><strong>Implementation Requires Infrastructure:</strong> Competing priorities, siloed culture, compensation misalignment, technology barriers. Solutions: Protected meeting time, executive sponsorship, team-based metrics, AI collaboration platforms, dedicated administrative support.</li>
+                    
+                    <li><strong>Measure What Matters:</strong> Track team performance: meeting attendance, consensus rate, time to decision, pathway adherence, patient outcomes (mortality, readmissions, QOL), efficiency (LOS, cost). Share results transparently → celebrate successes, address gaps.</li>
+                    
+                    <li><strong>Patient as Team Member:</strong> Modern multidisciplinary care includes patient/family in decision-making. Shared decision-making: team provides medical expertise, patient provides values/preferences. Example: 85-year-old with AS chooses TAVR over SAVR after heart team explains options → patient-centered, not provider-driven.</li>
+                </ol>
+            </div>
+            
+            <div class="quote-box" style="margin-top: 30px;">
+                "The most sophisticated AI in the world can't replace the human heart team—the collective wisdom, clinical judgment, and ethical deliberation that happens when experts truly collaborate. But AI can make us better: faster, more thorough, more evidence-based, more consistent. The future isn't AI replacing teams; it's AI-empowered teams caring for patients with a precision and compassion neither humans nor machines could achieve alone."
+                <div class="quote-author">— Dr. Patrick O'Gara, MD, FACC</div>
+            </div>
+            
+            <div style="background: var(--team-orange); color: white; padding: 30px; border-radius: 12px; margin: 30px 0; text-align: center;">
+                <h3 style="font-size: 2rem; margin-bottom: 15px;">👥 Together, We're Stronger</h3>
+                <p style="font-size: 1.3rem; margin-bottom: 10px;">From Individual Expertise to Collective Excellence</p>
+                <p style="font-size: 1.1rem;">Multidisciplinary teams + standardized pathways + effective coordination + AI collaboration = Better outcomes for every patient</p>
+            </div>
+            
+            <div class="resources" style="margin-top: 30px;">
+                <h4>📚 Continue Learning</h4>
+                <a href="https://www.jacc.org/doi/10.1016/j.jacc.2020.09.002" class="resource-link" target="_blank">📄 JACC Heart Team Guidelines</a>
+                <a href="https://www.ahajournals.org/doi/10.1161/CIR.0000000000000918" class="resource-link" target="_blank">🎥 AHA Care Coordination</a>
+                <a href="https://www.nejm.org/doi/full/10.1056/NEJMp2033787" class="resource-link" target="_blank">📊 NEJM Team-Based Care</a>
+                <a href="https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(21)00868-6/fulltext" class="resource-link" target="_blank">📖 Lancet Clinical Pathways</a>
+                <a href="https://academic.oup.com/eurheartj/article/43/39/3997/6673633" class="resource-link" target="_blank">📝 EHJ Multidisciplinary Teams</a>
+                <a href="https://www.acc.org/latest-in-cardiology/articles/2021/11/15/15/30/quality-metrics-multidisciplinary-teams" class="resource-link" target="_blank">💬 ACC Quality Metrics</a>
+            </div>
+            
+            <div style="margin-top: 40px; padding: 25px; background: var(--success-green); color: white; border-radius: 12px; text-align: center;">
+                <h3 style="font-size: 1.6rem; margin-bottom: 10px;">🎓 Congratulations!</h3>
+                <p style="font-size: 1.2rem; margin-bottom: 15px;">You've completed all 8 lectures in Module 1: Foundations of AI in Cardiovascular Medicine</p>
+                <p style="font-size: 1rem;">You're now equipped to lead multidisciplinary teams and implement AI-enhanced care pathways in your institution</p>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="navigation">
+            <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)" disabled>← Previous</button>
+            <div style="text-align: center; flex-grow: 1;">
+                <div style="font-size: 0.95rem; color: var(--text-light); margin-bottom: 10px;">
+                    Module 1 • Week 3 • Lecture 8
+                </div>
+                <a href="https://lectures-module1.vercel.app/" style="color: var(--primary-blue); text-decoration: none; font-weight: 600;">
+                    ← Back to All Lectures
+                </a>
+            </div>
+            <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Next →</button>
+        </div>
+
+        <!-- Lecture Navigation -->
+        <div style="margin-top: 40px; padding: 30px; background: white; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+            <h3 style="color: var(--primary-blue); text-align: center; margin-bottom: 25px; font-size: 1.4rem;">Module 1 Lecture Navigation</h3>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 200px; text-align: left;">
+                    <div style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 5px;">← Previous Lecture</div>
+                    <a href="lecture_1.7_patient_journey.html" style="font-weight: 600; color: var(--primary-blue); text-decoration: none; font-size: 1.05rem;">
+                        Lecture 1.7: Patient Journey Mapping
+                    </a>
+                </div>
+                
+                <div style="flex: 1; min-width: 200px; text-align: center;">
+                    <a href="https://lectures-module1.vercel.app/" style="display: inline-block; padding: 12px 24px; background: var(--team-orange); color: white; text-decoration: none; border-radius: 8px; font-weight: 600; transition: all 0.3s;">
+                        📚 View All Module 1 Lectures
+                    </a>
+                </div>
+                
+                <div style="flex: 1; min-width: 200px; text-align: right;">
+                    <div style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 5px;">Module Complete! →</div>
+                    <div style="font-weight: 600; color: var(--success-green); font-size: 1.05rem;">
+                        ✓ All Lectures Complete
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 18;
+        
+        function showSlide(n) {
+            const slides = document.getElementsByClassName('slide');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            if (n > totalSlides) { currentSlide = totalSlides; }
+            if (n < 1) { currentSlide = 1; }
+            
+            for (let i = 0; i < slides.length; i++) {
+                slides[i].classList.remove('active');
+            }
+            
+            if (slides[currentSlide - 1]) {
+                slides[currentSlide - 1].classList.add('active');
+            }
+            
+            // Update progress bar
+            const progress = (currentSlide / totalSlides) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+            document.getElementById('currentSlide').textContent = currentSlide;
+            
+            // Update buttons
+            prevBtn.disabled = currentSlide === 1;
+            nextBtn.disabled = currentSlide === totalSlides;
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        function changeSlide(n) {
+            currentSlide += n;
+            showSlide(currentSlide);
+        }
+        
+        // Jump to specific slide
+        function jumpToSlide(slideNumber) {
+            if (slideNumber > totalSlides) slideNumber = totalSlides;
+            if (slideNumber < 1) slideNumber = 1;
+            currentSlide = slideNumber;
+            showSlide(currentSlide);
+            const navMenu = document.getElementById('navMenu');
+            if (navMenu) navMenu.classList.remove('active');
+        }
+        
+        // Toggle mobile menu
+        function toggleMobileMenu() {
+            const navMenu = document.getElementById('navMenu');
+            if (navMenu) navMenu.classList.toggle('active');
+        }
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowLeft') {
+                changeSlide(-1);
+            } else if (event.key === 'ArrowRight') {
+                changeSlide(1);
+            } else if (event.key === 'Home') {
+                jumpToSlide(1);
+            } else if (event.key === 'End') {
+                jumpToSlide(totalSlides);
+            }
+        });
+        
+        // Initialize
+        document.getElementById('totalSlides').textContent = totalSlides;
+        showSlide(currentSlide);
+    </script>
+</body>
+</html>
